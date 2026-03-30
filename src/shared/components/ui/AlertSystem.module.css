@@ -1,0 +1,115 @@
+.alertContainer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 9999;
+}
+
+.alertCard {
+  background: rgba(10, 10, 20, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 320px;
+  max-width: 400px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease;
+}
+
+.alertCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 255, 255, 0.5);
+}
+
+.iconArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.contentArea {
+  flex: 1;
+}
+
+.title {
+  margin: 0 0 4px 0;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.message {
+  margin: 0;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeBtn:hover {
+  color: #fff;
+}
+
+.progressBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.progressFill {
+  height: 100%;
+  background: cyan;
+  width: 100%;
+  transform-origin: left;
+  animation: progressLinear 5s linear forwards;
+}
+
+.alertCard:hover .progressFill {
+  animation-play-state: paused;
+}
+
+/* Types */
+.success { border-color: rgba(0, 255, 255, 0.3); }
+.success .progressFill { background: cyan; box-shadow: 0 0 10px cyan; }
+
+.error { border-color: rgba(255, 0, 255, 0.3); }
+.error .progressFill { background: #ff00ff; box-shadow: 0 0 10px #ff00ff; }
+
+.warning { border-color: rgba(255, 255, 0, 0.3); }
+.warning .progressFill { background: #ffff00; box-shadow: 0 0 10px #ffff00; }
+
+.info { border-color: rgba(0, 150, 255, 0.3); }
+.info .progressFill { background: #0096ff; box-shadow: 0 0 10px #0096ff; }
+
+@keyframes progressLinear {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.glowCyan { filter: drop-shadow(0 0 5px cyan); color: cyan; }
+.glowMagenta { filter: drop-shadow(0 0 5px #ff00ff); color: #ff00ff; }
+.glowYellow { filter: drop-shadow(0 0 5px #ffff00); color: #ffff00; }

@@ -1,0 +1,78 @@
+.tabsWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  background: rgba(10, 10, 10, 0.8);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+}
+
+.scrollContainer {
+  flex: 1;
+  overflow-x: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;  /* IE and Edge */
+  padding: 0 0.5rem;
+  scroll-behavior: smooth;
+}
+
+.scrollContainer::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.studioTabsContainer {
+  display: flex;
+  gap: 0.5rem;
+  min-width: max-content;
+}
+
+.scrollBtn {
+  background: rgba(0, 0, 0, 0.5);
+  border: none;
+  color: #8e8e93;
+  width: 32px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.scrollBtn:hover {
+  color: #00ffff;
+  background: rgba(0, 255, 255, 0.1);
+}
+
+.studioTab {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.1rem 1.4rem;
+  background: transparent;
+  color: #8e8e93;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.studioTab:hover {
+  color: #ffffff;
+}
+
+.active {
+  color: #00ffff;
+  border-bottom: 2px solid #00ffff;
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+  position: sticky;
+  left: 0;
+  right: 0;
+  background: rgba(10, 10, 10, 0.9);
+  z-index: 5;
+}
